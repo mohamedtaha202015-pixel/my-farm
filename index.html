@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="meta.title">مزرعتي | خضراوات وفواكه طازجة</title>
+<meta name="description" content="متجر إلكتروني فاخر لبيع الخضراوات والفواكه والأعشاب الطازجة والعضوية">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOADING SCREEN ================= -->
+<div id="loading-screen" aria-hidden="true">
+  <div class="loader-crate">
+    <div class="loader-leaf">🌿</div>
+    <div class="loader-bar"><span></span></div>
+    <p data-i18n="loading.text">جاري تجهيز سلتك الطازجة...</p>
+  </div>
+</div>
+
+<!-- ================= SCROLL PROGRESS ================= -->
+<div id="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
+
+<!-- ================= TOASTS ================= -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ================= HEADER ================= -->
+<header id="site-header">
+  <div class="header-inner">
+    <a href="#/" class="logo" data-route="/">
+      <span class="logo-mark">🥬</span>
+      <span class="logo-text" data-i18n="brand.name">مزرعتي</span>
+    </a>
+
+    <nav id="main-nav" class="main-nav">
+      <a href="#/" class="nav-link" data-route="/" data-i18n="nav.home">الرئيسية</a>
+      <a href="#/shop" class="nav-link" data-route="/shop" data-i18n="nav.shop">المتجر</a>
+      <a href="#/shop" class="nav-link" data-route="/shop" data-i18n="nav.categories">الأقسام</a>
+      <a href="#/about" class="nav-link" data-route="/about" data-i18n="nav.about">من نحن</a>
+      <a href="#/blog" class="nav-link" data-route="/blog" data-i18n="nav.blog">المدونة</a>
+      <a href="#/contact" class="nav-link" data-route="/contact" data-i18n="nav.contact">تواصل معنا</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-toggle" aria-label="بحث" data-i18n-aria="aria.search">
+        <svg viewBox="0 0 24 24"><path d="M10 18a8 8 0 1 1 5.29-14.02A8 8 0 0 1 10 18Zm11 3-5.4-5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="تبديل المظهر">
+        <span class="icon-sun">☀️</span><span class="icon-moon">🌙</span>
+      </button>
+      <button class="icon-btn lang-toggle" id="lang-toggle" aria-label="تبديل اللغة">
+        <span id="lang-label">EN</span>
+      </button>
+      <a href="#/wishlist" class="icon-btn" id="wishlist-btn" aria-label="المفضلة" data-route="/wishlist">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2 4.5 5.6 4a5.4 5.4 0 0 1 6.4 3 5.4 5.4 0 0 1 6.4-3c3.6.5 5.2 4.1 3.6 7.7C19.5 16.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span class="badge" id="wishlist-count">0</span>
+      </a>
+      <a href="#/cart" class="icon-btn" id="cart-btn" aria-label="السلة" data-route="/cart">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
+        <span class="badge" id="cart-count">0</span>
+      </a>
+      <a href="#/login" class="icon-btn" id="user-btn" aria-label="الحساب" data-route="/login">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.4-4 4-6 7.5-6s6.1 2 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-panel" id="search-panel">
+    <div class="search-panel-inner">
+      <input type="search" id="search-input" placeholder="ابحث عن طماطم، تفاح، أعشاب..." data-i18n-placeholder="search.placeholder">
+      <button id="search-close" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</header>
+
+<!-- ================= MOBILE MENU ================= -->
+<div id="mobile-menu" class="mobile-menu">
+  <a href="#/" data-route="/" data-i18n="nav.home">الرئيسية</a>
+  <a href="#/shop" data-route="/shop" data-i18n="nav.shop">المتجر</a>
+  <a href="#/about" data-route="/about" data-i18n="nav.about">من نحن</a>
+  <a href="#/blog" data-route="/blog" data-i18n="nav.blog">المدونة</a>
+  <a href="#/contact" data-route="/contact" data-i18n="nav.contact">تواصل معنا</a>
+</div>
+
+<main id="app">
+
+<!-- ================= HOME PAGE ================= -->
+<div id="page-home">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-gradient"></div>
+    <div class="floating-produce" id="floating-produce" aria-hidden="true">
+      <span class="fp fp1">🍅</span>
+      <span class="fp fp2">🥑</span>
+      <span class="fp fp3">🍊</span>
+      <span class="fp fp4">🥕</span>
+      <span class="fp fp5">🍓</span>
+      <span class="fp fp6">🍇</span>
+      <span class="fp fp7">🥦</span>
+      <span class="fp fp8">🍍</span>
+      <span class="fp fp9">🌿</span>
+      <span class="fp fp10">🍎</span>
+    </div>
+    <div class="hero-content container">
+      <span class="eyebrow reveal" data-i18n="hero.eyebrow">من مزرعتنا إلى مائدتك</span>
+      <h1 class="hero-title reveal" data-i18n="hero.title">خضراوات وفواكه طازجة تصل إلى باب منزلك</h1>
+      <p class="hero-subtitle reveal" data-i18n="hero.subtitle">منتجات عضوية 100% يتم قطفها يوميًا وتوصيلها في نفس اليوم، مباشرة من المزارعين المحليين إلى منزلك.</p>
+      <div class="hero-actions reveal">
+        <a href="#/shop" class="btn btn-primary ripple" data-route="/shop" data-i18n="hero.shopNow">تسوق الآن</a>
+        <a href="#categories" class="btn btn-outline ripple" data-i18n="hero.explore">استكشف الأقسام</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="hero-stat">
+          <span class="counter" data-count="5000">5000</span><span>+</span>
+          <p data-i18n="stats.customers">عميل سعيد</p>
+        </div>
+        <div class="hero-stat">
+          <span class="counter" data-count="350">350</span><span>+</span>
+          <p data-i18n="stats.products">منتج طازج</p>
+        </div>
+        <div class="hero-stat">
+          <span class="counter" data-count="98">98</span><span>%</span>
+          <p data-i18n="stats.reviews">تقييم إيجابي</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-crate" aria-hidden="true">
+      <svg viewBox="0 0 200 120" class="crate-svg"><rect x="6" y="20" width="188" height="94" rx="10" fill="var(--wood)"/><rect x="6" y="20" width="188" height="94" rx="10" fill="url(#wood-grad)"/><path d="M6 40h188M6 60h188M6 80h188M6 100h188" stroke="rgba(0,0,0,.12)" stroke-width="3"/><path d="M30 20v94M70 20v94M110 20v94M150 20v94" stroke="rgba(0,0,0,.1)" stroke-width="3"/><defs><linearGradient id="wood-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#a86a34"/></linearGradient></defs></svg>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="categories.eyebrow">تسوق حسب القسم</span>
+        <h2 data-i18n="categories.title">أقسامنا المميزة</h2>
+      </div>
+      <div class="category-grid" id="category-grid"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section section-alt" id="products">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="products.eyebrow">الأكثر طلبًا</span>
+        <h2 data-i18n="products.title">منتجات مختارة لك</h2>
+      </div>
+      <div class="filter-chips reveal" id="home-filter-chips"></div>
+      <div class="product-grid" id="product-grid"></div>
+      <div class="section-cta reveal">
+        <a href="#/shop" class="btn btn-primary ripple" data-route="/shop" data-i18n="products.viewAll">عرض كل المنتجات</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY DEALS -->
+  <section class="section deals-section" id="deals">
+    <div class="container">
+      <div class="deals-banner reveal">
+        <div class="deals-text">
+          <span class="eyebrow eyebrow-light" data-i18n="deals.eyebrow">عروض اليوم</span>
+          <h2 data-i18n="deals.title">صفقات البرق لا تفوّتها</h2>
+          <p data-i18n="deals.subtitle">خصومات حتى 40% تنتهي قريبًا</p>
+        </div>
+        <div class="countdown" id="countdown">
+          <div class="cd-box"><span id="cd-hours">00</span><small data-i18n="countdown.hours">ساعة</small></div>
+          <div class="cd-box"><span id="cd-minutes">00</span><small data-i18n="countdown.minutes">دقيقة</small></div>
+          <div class="cd-box"><span id="cd-seconds">00</span><small data-i18n="countdown.seconds">ثانية</small></div>
+        </div>
+      </div>
+      <div class="deal-grid" id="deal-grid"></div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section" id="why-us">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="why.eyebrow">لماذا نحن</span>
+        <h2 data-i18n="why.title">تجربة تسوق لا مثيل لها</h2>
+      </div>
+      <div class="feature-grid" id="feature-grid"></div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <section class="stats-band" id="stats-band">
+    <div class="container stats-grid" id="stats-grid"></div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section section-alt" id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="reviews.eyebrow">آراء العملاء</span>
+        <h2 data-i18n="reviews.title">ماذا يقول عملاؤنا</h2>
+      </div>
+      <div class="review-slider-wrap reveal">
+        <button class="slider-arrow prev" id="review-prev" aria-label="السابق">‹</button>
+        <div class="review-slider" id="review-slider"></div>
+        <button class="slider-arrow next" id="review-next" aria-label="التالي">›</button>
+      </div>
+      <div class="slider-dots" id="review-dots"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="gallery.eyebrow">من مزارعنا</span>
+        <h2 data-i18n="gallery.title">معرض الصور</h2>
+      </div>
+      <div class="masonry-grid" id="masonry-grid"></div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section section-alt" id="blog-preview">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="blog.eyebrow">المدونة</span>
+        <h2 data-i18n="blog.title">مقالات ونصائح صحية</h2>
+      </div>
+      <div class="blog-grid" id="blog-grid"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section newsletter-section" id="newsletter">
+    <div class="container">
+      <div class="newsletter-card reveal">
+        <span class="fp-mini">🌿</span>
+        <h2 data-i18n="newsletter.title">انضم لقائمتنا البريدية</h2>
+        <p data-i18n="newsletter.subtitle">احصل على خصم 15% على أول طلب وأحدث العروض أسبوعيًا</p>
+        <form id="newsletter-form" novalidate>
+          <input type="email" id="newsletter-email" placeholder="بريدك الإلكتروني" data-i18n-placeholder="newsletter.placeholder" required>
+          <button type="submit" class="btn btn-primary ripple" data-i18n="newsletter.button">اشترك الآن</button>
+        </form>
+        <p class="field-error" id="newsletter-error"></p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ================= SPA OUTLET (all other pages) ================= -->
+<div id="page-outlet" hidden></div>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-about">
+      <a href="#/" class="logo" data-route="/"><span class="logo-mark">🥬</span><span class="logo-text" data-i18n="brand.name">مزرعتي</span></a>
+      <p data-i18n="footer.about">وجهتك الأولى للخضراوات والفواكه الطازجة والعضوية، نوصلها طازجة من المزرعة إلى بابك كل يوم.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="Whatsapp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.quickLinks">روابط سريعة</h4>
+      <a href="#/" data-route="/" data-i18n="nav.home">الرئيسية</a>
+      <a href="#/shop" data-route="/shop" data-i18n="nav.shop">المتجر</a>
+      <a href="#/about" data-route="/about" data-i18n="nav.about">من نحن</a>
+      <a href="#/faq" data-route="/faq" data-i18n="footer.faq">الأسئلة الشائعة</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.categories">الأقسام</h4>
+      <a href="#/shop" data-route="/shop" data-i18n="cat.vegetables">الخضراوات</a>
+      <a href="#/shop" data-route="/shop" data-i18n="cat.fruits">الفواكه</a>
+      <a href="#/shop" data-route="/shop" data-i18n="cat.herbs">الأعشاب</a>
+      <a href="#/shop" data-route="/shop" data-i18n="cat.organic">العضوية</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.help">مركز المساعدة</h4>
+      <a href="#/contact" data-route="/contact" data-i18n="footer.contact">تواصل معنا</a>
+      <a href="#/track" data-route="/track" data-i18n="footer.track">تتبع الطلب</a>
+      <a href="#/faq" data-route="/faq" data-i18n="footer.privacy">سياسة الخصوصية</a>
+      <a href="#/faq" data-route="/faq" data-i18n="footer.terms">الشروط والأحكام</a>
+    </div>
+    <div class="footer-col footer-newsletter">
+      <h4 data-i18n="footer.newsletter">النشرة البريدية</h4>
+      <p data-i18n="footer.newsletterText">اشترك ليصلك كل جديد</p>
+      <form id="footer-newsletter-form" class="footer-nl-form" novalidate>
+        <input type="email" placeholder="بريدك الإلكتروني" data-i18n-placeholder="newsletter.placeholder" required>
+        <button type="submit" aria-label="اشترك">➤</button>
+      </form>
+      <div class="footer-contact-info">
+        <p>📍 <span data-i18n="contact.addressValue">القاهرة، مصر</span></p>
+        <p>📞 <span dir="ltr">+20 100 123 4567</span></p>
+        <p>✉️ hello@myfarm.com</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="footer-year"></span> <span data-i18n="brand.name">مزرعتي</span>. <span data-i18n="footer.rights">جميع الحقوق محفوظة</span>.</p>
+  </div>
+</footer>
+
+<!-- ================= BACK TO TOP ================= -->
+<button id="back-to-top" aria-label="العودة للأعلى">↑</button>
+
+<!-- ================= QUICK VIEW MODAL ================= -->
+<div id="modal-overlay" class="modal-overlay">
+  <div class="modal-box" id="quick-view-modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<!-- ================= LIGHTBOX ================= -->
+<div id="lightbox" class="lightbox">
+  <button id="lightbox-close" aria-label="إغلاق">✕</button>
+  <button id="lightbox-prev" class="lightbox-arrow" aria-label="السابق">‹</button>
+  <img id="lightbox-img" src="" alt="">
+  <button id="lightbox-next" class="lightbox-arrow" aria-label="التالي">›</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
